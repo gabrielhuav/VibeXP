@@ -1,0 +1,2 @@
+APK de prueba compilado desde a5a826e2636229dec3cdeaf07e5f28ab40908f1e.
+No es para tienda: está firmado con la llave de depuración.
