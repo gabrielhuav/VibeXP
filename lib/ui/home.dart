@@ -25,6 +25,11 @@ class HomeScreen extends StatelessWidget {
           Positioned.fill(
             child: AnimatedSwitcher(
               duration: const Duration(milliseconds: 300),
+              // Cada modo ocupa toda la pantalla.
+              layoutBuilder: (current, previous) => Stack(
+                fit: StackFit.expand,
+                children: [...previous, ?current],
+              ),
               child: KeyedSubtree(key: ValueKey(player.mode), child: screen),
             ),
           ),
