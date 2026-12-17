@@ -12,7 +12,7 @@ Retro music player for Android, built with **Flutter**, that **vibrates with the
   <img src="https://img.shields.io/badge/Flutter-3.50-116466?style=for-the-badge&amp;logo=flutter&amp;logoColor=white" alt="Flutter 3.50" loading="lazy">
   <img src="https://img.shields.io/badge/Android-7.0%2B-6F1D46?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Android 7.0 or later" loading="lazy">
   <img src="https://img.shields.io/badge/License-MIT-116466?style=for-the-badge" alt="MIT license" loading="lazy">
-  <a href="https://github.com/gabrielhuav/VibeXP/actions/workflows/build-apk.yml"><img src="https://img.shields.io/badge/APK-GitHub%20Actions-6F1D46?style=for-the-badge&amp;logo=githubactions&amp;logoColor=white" alt="Download the test APK from GitHub Actions" loading="lazy"></a>
+  <a href="https://github.com/gabrielhuav/VibeXP/raw/apk/VibeXP.apk"><img src="https://img.shields.io/badge/APK-Download-6F1D46?style=for-the-badge&amp;logo=githubactions&amp;logoColor=white" alt="Download the test APK" loading="lazy"></a>
 </p>
 
 <p align="center">
@@ -62,7 +62,7 @@ flutter build apk --release
 
 The APK is in `build/app/outputs/flutter-apk/app-release.apk`. It is signed with the debug key, so it is for testing only, not for the store.
 
-Each push to `main` also builds the APK in [GitHub Actions](https://github.com/gabrielhuav/VibeXP/actions/workflows/build-apk.yml). Open the latest run and download it under **Artifacts**.
+Each push to `main` also builds the APK in [GitHub Actions](https://github.com/gabrielhuav/VibeXP/actions/workflows/build-apk.yml) and leaves the latest one in the `apk` branch: [download VibeXP.apk](https://github.com/gabrielhuav/VibeXP/raw/apk/VibeXP.apk).
 
 To change the app name or its id, edit only [`app_identity.properties`](app_identity.properties).
 </details>
