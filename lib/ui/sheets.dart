@@ -509,7 +509,7 @@ class _AboutSheet extends StatelessWidget {
             style: TextStyle(fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 4),
-          const Text('Hecho con Flutter.', style: hint),
+          const Text('Licencia MIT. Hecho con Flutter.', style: hint),
         ],
       ),
     );
