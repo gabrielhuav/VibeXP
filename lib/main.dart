@@ -22,9 +22,13 @@ Future<void> main() async {
 }
 
 class VibeApp extends StatelessWidget {
-  const VibeApp({super.key, required this.player});
+  const VibeApp({super.key, required this.player, this.fontFallback});
 
   final MusicPlayer player;
+
+  /// Fuentes de respaldo (solo para las capturas del README; en el teléfono
+  /// los emojis salen de las fuentes del sistema).
+  final List<String>? fontFallback;
 
   @override
   Widget build(BuildContext context) {
@@ -37,6 +41,7 @@ class VibeApp extends StatelessWidget {
           brightness: Brightness.dark,
           colorSchemeSeed: const Color(0xFF4FC3F7),
           useMaterial3: true,
+          fontFamilyFallback: fontFallback,
         ),
         home: const HomeScreen(),
       ),
