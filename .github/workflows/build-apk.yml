@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 # Si llegan varios push seguidos, solo se compila el último.
 concurrency:
@@ -67,3 +67,18 @@ jobs:
           name: ${{ steps.name.outputs.file }}
           path: ${{ steps.name.outputs.file }}
           retention-days: 30
+
+      # En main, deja el APK más reciente en la rama "apk" para tener un
+      # enlace directo de descarga (la rama se reemplaza en cada build).
+      - name: Publicar en la rama apk
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          mkdir /tmp/apk && cd /tmp/apk
+          cp "$GITHUB_WORKSPACE/${{ steps.name.outputs.file }}" VibeXP.apk
+          printf 'APK de prueba compilado desde %s.\nNo es para tienda: está firmado con la llave de depuración.\n' "$GITHUB_SHA" > LEEME.txt
+          git init -q -b apk
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f .
+          git commit -qm "APK de prueba (${GITHUB_SHA::7})"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" apk
