@@ -7,9 +7,15 @@ environment:
   sdk: ^3.14.3
 
 dependencies:
+  android_file_picker: ^2.4.1
+  file_picker: ^13.6.3
   flutter:
     sdk: flutter
+  just_audio: ^0.10.6
+  just_audio_background: ^0.0.1-beta.17
   material_ui: ^1.1.0
+  path_provider: ^2.1.6
+  shared_preferences: ^2.5.6
 
 dev_dependencies:
   flutter_test:
